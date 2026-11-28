@@ -1,1 +1,1 @@
-{"rwh":["fedora-packages:rwho/rwho","fedora-packages:rwhoisd/rwhoisd","fedora-packages:rwhoisd/rwhoisd-example"],"داک":["firefox-addons:2820145"]}
+{"rwh":["fedora-packages:rust-wayland-backend/rust-wayland-backend+rwh_06-devel","fedora-packages:rust-winit/rust-winit+rwh_05-devel","fedora-packages:rust-winit/rust-winit+rwh_06-devel","fedora-packages:rwho/rwho","fedora-packages:rwhoisd/rwhoisd","fedora-packages:rwhoisd/rwhoisd-example"],"داک":["firefox-addons:2820145"]}

@@ -1,1 +1,1 @@
-{"电子印":["bluejetty:00029160:ios"],"網站版":["bluejetty:00033978:ios"],"tzi":["alpine-linux:community/py3-tzlocal","bluejetty:00065905:ios"]}
+{"电子印":["bluejetty:00029160:ios"],"網站版":["bluejetty:00033978:ios"],"tzi":["alpine-linux:community/py3-tzlocal","bluejetty:00065905:ios","fedora-packages:python-pytz-deprecation-shim/python3-pytz-deprecation-shim","fedora-packages:python-tzlocal/python3-tzlocal","fedora-packages:rubygem-tzinfo/rubygem-tzinfo"]}

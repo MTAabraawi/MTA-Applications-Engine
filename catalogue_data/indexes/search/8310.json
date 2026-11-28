@@ -1,1 +1,1 @@
-{"xvf":["alpine-linux:community/xvfb","alpine-linux:community/xvfb-run","alpine-linux:community/xvfb-run-doc"]}
+{"xvf":["alpine-linux:community/xvfb","alpine-linux:community/xvfb-run","alpine-linux:community/xvfb-run-doc","fedora-packages:python-pytest-xvfb/python3-pytest-xvfb","fedora-packages:python-pyvirtualdisplay/python3-pyvirtualdisplay","fedora-packages:python-xvfbwrapper/python3-xvfbwrapper","fedora-packages:rpmdevtools/rpmdevtools","fedora-packages:xorg-x11-server/xorg-x11-server-Xvfb"]}
