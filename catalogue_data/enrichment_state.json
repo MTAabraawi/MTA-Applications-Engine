@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-11-29T17:44:39.274509+00:00",
+  "updated_at": "2026-11-29T23:33:43.800237+00:00",
   "storage": "github-native-json-shards",
   "record_count": 366751,
   "registered_store_count": 53,
@@ -879,9 +879,9 @@
           "percent": 0.0
         },
         "app_url": {
-          "present": 59146,
-          "missing": 24415,
-          "percent": 70.78
+          "present": 59151,
+          "missing": 24410,
+          "percent": 70.79
         },
         "description": {
           "present": 83558,
