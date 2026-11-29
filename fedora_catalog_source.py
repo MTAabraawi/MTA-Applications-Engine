@@ -58,6 +58,7 @@ class FedoraDetailParser(HTMLParser):
         self.meta_description: str | None = None
         self.page_image_url: str | None = None
         self.app_icon_url: str | None = None
+        self.visible_text: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attrs_map = dict(attrs)
@@ -79,12 +80,16 @@ class FedoraDetailParser(HTMLParser):
             if is_app_icon:
                 self.app_icon_url = (attrs_map.get("src") or attrs_map.get("data-src")
                                      or attrs_map.get("data-original") or "").strip() or None
+        elif tag in {"p", "h1", "h2", "h3", "h4", "li", "dt", "dd"}:
+            self.visible_text.append("\n")
         elif tag == "p": self._paragraph = []
         elif tag == "a": self._anchor, self._anchor_href = [], attrs_map.get("href")
         elif tag == "tr": self._row = []
         elif tag in {"td", "th"}: self._cell = []
 
     def handle_data(self, data: str) -> None:
+        if data and data.strip():
+            self.visible_text.append(data.strip())
         if self._paragraph is not None: self._paragraph.append(data)
         if self._anchor is not None: self._anchor.append(data)
         if self._cell is not None: self._cell.append(data)
@@ -153,9 +158,28 @@ def parse_fedora_detail(page_html: str) -> dict[str, Any]:
         except ValueError:
             icon_url = None
 
+    # Fedora exposes license and maintainer labels in its official Package Info.
+    # Maintainers remain provenance metadata; they are not assumed to be upstream developers.
+    visible = " ".join(" ".join(parser.visible_text).split())
+    import re
+    license_match = re.search(
+        r"License\(s\):\s*(.+?)(?=\s+Maintainers?:|\s+Upstream:|$)",
+        visible, flags=re.IGNORECASE,
+    )
+    maintainers_match = re.search(
+        r"Maintainers?:\s*(.+?)(?=\s+Upstream:|$)",
+        visible, flags=re.IGNORECASE,
+    )
+    license_value = license_match.group(1).strip() if license_match else None
+    maintainers = (
+        [name.strip() for name in maintainers_match.group(1).split(",") if name.strip()]
+        if maintainers_match else []
+    )
+
     return {
         "summary": summary,
         "description": description,
+        "license": license_value,
         "app_url": homepage,
         "icon_url": icon_url,
         "metadata_json": {
@@ -163,6 +187,8 @@ def parse_fedora_detail(page_html: str) -> dict[str, Any]:
                 "source_repository_url": source_repository,
                 "package_page_image_url": parser.page_image_url,
                 "app_icon_url": icon_url,
+                "maintainers": maintainers,
+                "upstream_url": homepage,
                 "releases": releases,
             }
         },
