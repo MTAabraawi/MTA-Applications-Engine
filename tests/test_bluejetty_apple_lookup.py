@@ -34,7 +34,7 @@ def test_maps_only_explicit_apple_metadata():
     assert result["summary"] == "A verified description"
     assert result["category"] == "Utilities"
     assert result["icon_url"].endswith("image.png")
-    assert result["license"] if "license" in result else True
+    assert "license" not in result
 
 
 def test_retry_policy_separates_transient_failures():
