@@ -80,7 +80,7 @@ class FedoraDetailParser(HTMLParser):
             if is_app_icon:
                 self.app_icon_url = (attrs_map.get("src") or attrs_map.get("data-src")
                                      or attrs_map.get("data-original") or "").strip() or None
-        elif tag in {"p", "h1", "h2", "h3", "h4", "li", "dt", "dd"}:
+        elif tag in {"h1", "h2", "h3", "h4", "li", "dt", "dd"}:
             self.visible_text.append("\n")
         elif tag == "p": self._paragraph = []
         elif tag == "a": self._anchor, self._anchor_href = [], attrs_map.get("href")
