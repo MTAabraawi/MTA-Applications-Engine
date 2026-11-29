@@ -93,11 +93,13 @@ async def get_response(client, url, trusted_host):
     raise last_error or RuntimeError("Upstream request failed")
 
 
-def due(record, prefix, days, required_fields):
+def due(record, prefix, days, required_fields, force_retry=False):
     if not any(not has_value(record.get(field)) for field in required_fields):
         return False
     metadata = metadata_object(record.get("metadata_json"))
     attempt = metadata.get(f"{prefix}_enrichment_last_attempt_at")
+    if force_retry:
+        return True
     if not attempt:
         return True
     try:
@@ -307,10 +309,18 @@ async def main():
         and due(row, "bluejetty", 3, ("developer", "summary", "description", "category", "app_url", "icon_url"))
         and trusted_url(metadata_object(row.get("metadata_json")).get("record_json_url"), "bluejetty.ai")
     ]
+    # Fedora's previous parser pass produced zero eligible candidates after
+    # stamping recent attempts, while the quality snapshot still showed 0% icon
+    # coverage. Allow an explicit one-run bypass of the retry backoff so parser
+    # fixes can be evaluated against those still-incomplete records.
+    force_fedora_retry = os.getenv("FEDORA_FORCE_RETRY", "false").strip().lower() in {"1", "true", "yes"}
     fedora_candidates = [
         row for row in records
         if row.get("source_key") == "fedora-packages"
-        and due(row, "fedora", 7, ("summary", "description", "app_url", "icon_url"))
+        and due(
+            row, "fedora", 7, ("summary", "description", "app_url", "icon_url"),
+            force_retry=force_fedora_retry,
+        )
     ]
     fedora_candidates.sort(key=lambda row: (
         0 if str(row.get("name") or "").casefold() in PRIORITY else 1,
