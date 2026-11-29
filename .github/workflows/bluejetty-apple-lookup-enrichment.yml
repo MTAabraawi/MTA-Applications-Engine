@@ -5,6 +5,8 @@ on:
     branches: [feature/catalogue-quality-remediation-round2]
     paths:
       - ".github/workflows/bluejetty-apple-lookup-enrichment.yml"
+      - "scripts/enrich_bluejetty_apple_lookup.py"
+      - "tests/test_bluejetty_apple_lookup.py"
   workflow_dispatch:
     inputs:
       country:
