@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-11-29T23:33:43.800237+00:00",
+  "updated_at": "2026-11-30T04:38:28.307901+00:00",
   "storage": "github-native-json-shards",
   "record_count": 366751,
   "registered_store_count": 53,
@@ -553,9 +553,9 @@
           "percent": 100.0
         },
         "summary": {
-          "present": 1820,
-          "missing": 1814,
-          "percent": 50.08
+          "present": 2270,
+          "missing": 1364,
+          "percent": 62.47
         },
         "developer": {
           "present": 3634,
@@ -601,9 +601,9 @@
           "percent": 100.0
         },
         "summary": {
-          "present": 1546,
-          "missing": 1453,
-          "percent": 51.55
+          "present": 1826,
+          "missing": 1173,
+          "percent": 60.89
         },
         "developer": {
           "present": 2999,
@@ -634,9 +634,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 769,
-          "missing": 681,
-          "percent": 53.03
+          "present": 892,
+          "missing": 558,
+          "percent": 61.52
         },
         "app_url": {
           "present": 1369,
@@ -904,9 +904,9 @@
           "percent": 100.0
         },
         "license": {
-          "present": 0,
-          "missing": 83561,
-          "percent": 0.0
+          "present": 83558,
+          "missing": 3,
+          "percent": 100.0
         },
         "source_url": {
           "present": 83561,
@@ -1018,9 +1018,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 2182,
-          "missing": 566,
-          "percent": 79.4
+          "present": 2217,
+          "missing": 531,
+          "percent": 80.68
         },
         "app_url": {
           "present": 2748,
@@ -1028,14 +1028,14 @@
           "percent": 100.0
         },
         "description": {
-          "present": 2668,
-          "missing": 80,
-          "percent": 97.09
+          "present": 2670,
+          "missing": 78,
+          "percent": 97.16
         },
         "summary": {
-          "present": 2668,
-          "missing": 80,
-          "percent": 97.09
+          "present": 2670,
+          "missing": 78,
+          "percent": 97.16
         },
         "developer": {
           "present": 2748,
@@ -1210,9 +1210,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 501,
-          "missing": 76,
-          "percent": 86.83
+          "present": 577,
+          "missing": 0,
+          "percent": 100.0
         },
         "app_url": {
           "present": 577,
@@ -1240,9 +1240,9 @@
           "percent": 100.0
         },
         "license": {
-          "present": 163,
-          "missing": 414,
-          "percent": 28.25
+          "present": 193,
+          "missing": 384,
+          "percent": 33.45
         },
         "source_url": {
           "present": 577,
@@ -1450,9 +1450,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 2821,
-          "missing": 2455,
-          "percent": 53.47
+          "present": 3596,
+          "missing": 1680,
+          "percent": 68.16
         },
         "app_url": {
           "present": 5103,
@@ -1460,14 +1460,14 @@
           "percent": 96.72
         },
         "description": {
-          "present": 5275,
-          "missing": 1,
-          "percent": 99.98
+          "present": 5276,
+          "missing": 0,
+          "percent": 100.0
         },
         "summary": {
-          "present": 5275,
-          "missing": 1,
-          "percent": 99.98
+          "present": 5276,
+          "missing": 0,
+          "percent": 100.0
         },
         "developer": {
           "present": 0,
