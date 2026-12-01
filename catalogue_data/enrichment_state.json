@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-11-30T04:38:28.307901+00:00",
+  "updated_at": "2026-12-01T22:44:52.301426+00:00",
   "storage": "github-native-json-shards",
   "record_count": 366751,
   "registered_store_count": 53,
@@ -553,9 +553,9 @@
           "percent": 100.0
         },
         "summary": {
-          "present": 2270,
-          "missing": 1364,
-          "percent": 62.47
+          "present": 2538,
+          "missing": 1096,
+          "percent": 69.84
         },
         "developer": {
           "present": 3634,
@@ -601,9 +601,9 @@
           "percent": 100.0
         },
         "summary": {
-          "present": 1826,
-          "missing": 1173,
-          "percent": 60.89
+          "present": 2100,
+          "missing": 899,
+          "percent": 70.02
         },
         "developer": {
           "present": 2999,
@@ -634,9 +634,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 892,
-          "missing": 558,
-          "percent": 61.52
+          "present": 993,
+          "missing": 457,
+          "percent": 68.48
         },
         "app_url": {
           "present": 1369,
@@ -702,8 +702,8 @@
           "percent": 99.84
         },
         "developer": {
-          "present": 191974,
-          "missing": 8082,
+          "present": 191977,
+          "missing": 8079,
           "percent": 95.96
         },
         "category": {
@@ -1450,9 +1450,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 3596,
-          "missing": 1680,
-          "percent": 68.16
+          "present": 3642,
+          "missing": 1634,
+          "percent": 69.03
         },
         "app_url": {
           "present": 5103,
