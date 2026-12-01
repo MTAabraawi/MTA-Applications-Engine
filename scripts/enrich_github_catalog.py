@@ -318,7 +318,7 @@ async def main():
         row for row in records
         if row.get("source_key") == "fedora-packages"
         and due(
-            row, "fedora", 7, ("summary", "description", "app_url", "icon_url"),
+            row, "fedora", 7, ("summary", "description", "license", "app_url", "icon_url"),
             force_retry=force_fedora_retry,
         )
     ]
