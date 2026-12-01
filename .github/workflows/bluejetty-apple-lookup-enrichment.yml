@@ -1,0 +1,71 @@
+name: MTA Blue Jetty Exact Apple Listing Enrichment
+
+on:
+  push:
+    branches: [work/bluejetty-exact-apple-enrichment-2026-12-01]
+    paths:
+      - ".github/workflows/bluejetty-apple-lookup-enrichment.yml"
+      - "scripts/enrich_bluejetty_apple_lookup.py"
+      - "tests/test_bluejetty_apple_lookup.py"
+  workflow_dispatch:
+    inputs:
+      country:
+        description: "Default Apple storefront for URLs without a country segment"
+        required: false
+        default: "us"
+        type: string
+      batch_size:
+        description: "Apple lookup IDs per request (10-200)"
+        required: false
+        default: "100"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mta-bluejetty-apple-lookup-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-apple-listing-enrichment:
+    name: Enrich Blue Jetty iOS records from exact Apple listing IDs
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      MTA_STORAGE_BACKEND: github
+      MTA_GIT_CHECKPOINT: "true"
+      GITHUB_CATALOGUE_DIR: catalogue_data
+      APPLE_LOOKUP_COUNTRY: ${{ inputs.country || 'us' }}
+      APPLE_LOOKUP_BATCH_SIZE: ${{ inputs.batch_size || '100' }}
+      APPLE_LOOKUP_CONCURRENCY: "3"
+      APPLE_LOOKUP_MAX_RUNTIME_MINUTES: "320"
+    steps:
+      - name: Check out isolated catalogue development branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Compile exact-ID enrichment module
+        run: python -m py_compile github_catalog_store.py scripts/enrich_bluejetty_apple_lookup.py
+      - name: Run catalogue and exact-ID tests
+        run: pytest -q tests/test_github_catalog_store.py tests/test_store_registry_and_connectors.py tests/test_bluejetty_apple_lookup.py
+      - name: Run resumable Apple lookup enrichment
+        run: python scripts/enrich_bluejetty_apple_lookup.py
+      - name: Upload enrichment report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mta-bluejetty-apple-lookup-report
+          path: run-reports/bluejetty-apple-lookup.json
+          if-no-files-found: warn
+          retention-days: 30
