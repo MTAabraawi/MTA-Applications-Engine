@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-01T22:44:52.301426+00:00",
+  "updated_at": "2026-12-02T18:18:20.086795+00:00",
   "storage": "github-native-json-shards",
   "record_count": 366751,
   "registered_store_count": 53,
@@ -553,9 +553,9 @@
           "percent": 100.0
         },
         "summary": {
-          "present": 2538,
-          "missing": 1096,
-          "percent": 69.84
+          "present": 2812,
+          "missing": 822,
+          "percent": 77.38
         },
         "developer": {
           "present": 3634,
@@ -601,9 +601,9 @@
           "percent": 100.0
         },
         "summary": {
-          "present": 2100,
-          "missing": 899,
-          "percent": 70.02
+          "present": 2395,
+          "missing": 604,
+          "percent": 79.86
         },
         "developer": {
           "present": 2999,
@@ -634,9 +634,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 993,
-          "missing": 457,
-          "percent": 68.48
+          "present": 1158,
+          "missing": 292,
+          "percent": 79.86
         },
         "app_url": {
           "present": 1369,
@@ -682,9 +682,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 3114,
-          "missing": 196942,
-          "percent": 1.56
+          "present": 3387,
+          "missing": 196669,
+          "percent": 1.69
         },
         "app_url": {
           "present": 200056,
@@ -702,8 +702,8 @@
           "percent": 99.84
         },
         "developer": {
-          "present": 191977,
-          "missing": 8079,
+          "present": 191978,
+          "missing": 8078,
           "percent": 95.96
         },
         "category": {
@@ -879,8 +879,8 @@
           "percent": 0.0
         },
         "app_url": {
-          "present": 59151,
-          "missing": 24410,
+          "present": 59153,
+          "missing": 24408,
           "percent": 70.79
         },
         "description": {
@@ -1450,9 +1450,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 3642,
-          "missing": 1634,
-          "percent": 69.03
+          "present": 4176,
+          "missing": 1100,
+          "percent": 79.15
         },
         "app_url": {
           "present": 5103,
