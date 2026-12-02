@@ -179,6 +179,51 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  official-page-details:
+    name: Enrich missing metadata from verified official listing pages
+    needs:
+      - preflight
+      - source-specific-details
+      - generic-source-enrichment
+      - official-page-details
+    if: ${{ always() && needs.preflight.result == 'success' && needs.source-specific-details.result == 'success' && needs.generic-source-enrichment.result != 'cancelled' && needs.official-page-details.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+    env:
+      MTA_STORAGE_BACKEND: github
+      MTA_GIT_CHECKPOINT: "true"
+      GITHUB_CATALOGUE_DIR: catalogue_data
+      GENERIC_DETAIL_BATCH_PER_SOURCE: "300"
+      GENERIC_DETAIL_CONCURRENCY: "8"
+      GENERIC_DETAIL_RUNTIME_MINUTES: "320"
+    steps:
+      - name: Check out selected development branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Enrich missing fields from official application pages
+        run: python scripts/enrich_catalogue_official_pages.py | tee run-reports/official-page-details.json
+      - name: Upload official-page enrichment report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mta-official-page-detail-enrichment
+          path: run-reports/official-page-details.json
+          if-no-files-found: warn
+          retention-days: 14
+
   collect-and-audit:
     name: Apply patches and rebuild complete quality report
     needs:
