@@ -232,7 +232,7 @@ async def enrich(store: GitHubCatalogueStore) -> dict:
         if missing and _retry_due(metadata, now):
             by_source.setdefault(row.get("source_key") or "unknown", []).append(row)
 
-    per_source_limit = max(1, min(int(os.getenv("GENERIC_DETAIL_BATCH_PER_SOURCE", "300")), 300))
+    per_source_limit = max(1, min(int(os.getenv("GENERIC_DETAIL_BATCH_PER_SOURCE", "1000")), 1000))
     concurrency = max(1, min(int(os.getenv("GENERIC_DETAIL_CONCURRENCY", "8")), 8))
     runtime = max(5, min(int(os.getenv("GENERIC_DETAIL_RUNTIME_MINUTES", "300")), 330))
     deadline = time.monotonic() + runtime * 60
