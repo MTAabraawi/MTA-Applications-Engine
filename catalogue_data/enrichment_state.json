@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-02T18:18:20.086795+00:00",
+  "updated_at": "2026-12-03T17:38:22.754630+00:00",
   "storage": "github-native-json-shards",
   "record_count": 366751,
   "registered_store_count": 53,
@@ -553,9 +553,9 @@
           "percent": 100.0
         },
         "summary": {
-          "present": 2812,
-          "missing": 822,
-          "percent": 77.38
+          "present": 3332,
+          "missing": 302,
+          "percent": 91.69
         },
         "developer": {
           "present": 3634,
@@ -601,9 +601,9 @@
           "percent": 100.0
         },
         "summary": {
-          "present": 2395,
-          "missing": 604,
-          "percent": 79.86
+          "present": 2642,
+          "missing": 357,
+          "percent": 88.1
         },
         "developer": {
           "present": 2999,
@@ -634,9 +634,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 1158,
-          "missing": 292,
-          "percent": 79.86
+          "present": 1216,
+          "missing": 234,
+          "percent": 83.86
         },
         "app_url": {
           "present": 1369,
@@ -682,9 +682,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 3387,
-          "missing": 196669,
-          "percent": 1.69
+          "present": 4254,
+          "missing": 195802,
+          "percent": 2.13
         },
         "app_url": {
           "present": 200056,
@@ -692,19 +692,19 @@
           "percent": 100.0
         },
         "description": {
-          "present": 199742,
-          "missing": 314,
+          "present": 199743,
+          "missing": 313,
           "percent": 99.84
         },
         "summary": {
-          "present": 199742,
-          "missing": 314,
+          "present": 199743,
+          "missing": 313,
           "percent": 99.84
         },
         "developer": {
-          "present": 191978,
-          "missing": 8078,
-          "percent": 95.96
+          "present": 191988,
+          "missing": 8068,
+          "percent": 95.97
         },
         "category": {
           "present": 200056,
@@ -1450,9 +1450,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 4176,
-          "missing": 1100,
-          "percent": 79.15
+          "present": 5134,
+          "missing": 142,
+          "percent": 97.31
         },
         "app_url": {
           "present": 5103,
