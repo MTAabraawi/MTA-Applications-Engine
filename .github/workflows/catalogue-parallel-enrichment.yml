@@ -9,6 +9,9 @@ on:
       - ".github/workflows/catalogue-parallel-enrichment.yml"
       - "fedora_catalog_source.py"
       - "scripts/enrich_github_catalog.py"
+      - "scripts/enrich_catalogue_official_pages.py"
+      - "scripts/enrich_catalogue_batch.py"
+      - "scripts/apply_catalogue_enrichment_batches.py"
       - "tests/test_fedora_detail_parser.py"
   workflow_dispatch:
     inputs:
@@ -150,7 +153,7 @@ jobs:
       MTA_STORAGE_BACKEND: github
       GITHUB_CATALOGUE_DIR: catalogue_data
       MTA_ENRICH_SOURCE: ${{ matrix.source }}
-      SOURCE_BATCH_SIZE: ${{ inputs.source_batch_size || '300' }}
+      SOURCE_BATCH_SIZE: ${{ inputs.source_batch_size || '1000' }}
       SOURCE_BATCH_CONCURRENCY: ${{ inputs.source_concurrency || '8' }}
       SOURCE_BATCH_RUNTIME_MINUTES: "320"
       SOURCE_BATCH_OUTPUT_DIR: catalogue_data/enrichment-batch-output
@@ -194,7 +197,7 @@ jobs:
       MTA_STORAGE_BACKEND: github
       MTA_GIT_CHECKPOINT: "true"
       GITHUB_CATALOGUE_DIR: catalogue_data
-      GENERIC_DETAIL_BATCH_PER_SOURCE: "300"
+      GENERIC_DETAIL_BATCH_PER_SOURCE: "1000"
       GENERIC_DETAIL_CONCURRENCY: "8"
       GENERIC_DETAIL_RUNTIME_MINUTES: "320"
     steps:
@@ -289,18 +292,21 @@ jobs:
               f"- Developer coverage: **{q['developer']['percent']}%**",
               f"- Category coverage: **{q['category']['percent']}%**",
               f"- App URL coverage: **{q['app_url']['percent']}%**",
+              f"- Summary coverage: **{q['summary']['percent']}%**",
+              f"- License coverage: **{q['license']['percent']}%**",
               "",
-              "### Per-source records and icon coverage",
+              "### Per-source records and metadata coverage",
               "",
-              "| Source | Records | Icons | Description | Developer | Category |",
-              "|---|---:|---:|---:|---:|---:|",
+              "| Source | Records | Icons | Description | Developer | Category | License | App URL |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|",
           ]
           for source, item in sorted(stats["quality"]["sources"].items()):
               fields = item["fields"]
               lines.append(
                   f"| {source} | {item['total']:,} | {fields['icon_url']['percent']}% | "
                   f"{fields['description']['percent']}% | {fields['developer']['percent']}% | "
-                  f"{fields['category']['percent']}% |"
+                  f"{fields['category']['percent']}% | {fields['license']['percent']}% | "
+                  f"{fields['app_url']['percent']}% |"
               )
           Path("catalogue-audit-summary.md").write_text("\n".join(lines) + "\n")
           Path(__import__("os").environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(lines) + "\n")
