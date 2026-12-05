@@ -210,6 +210,49 @@ def test_social_proof_missing_records_are_candidates_even_when_core_fields_exist
     }}) is False
 
 
+def test_parallel_patch_merge_preserves_existing_verified_values():
+    from scripts.apply_catalogue_enrichment_batches import _merge_patch_with_current
+
+    class Store:
+        def get(self, source_key, external_id):
+            return {
+                "source_key": source_key,
+                "external_id": external_id,
+                "icon_url": "https://official.example/icon.png",
+                "developer": "Verified Publisher",
+                "metadata_json": {
+                    "structured_social_proof": {
+                        "rating": {"value": 4.8, "count": 40, "source": "Apple"},
+                        "reviews": [],
+                    },
+                    "apple_lookup_status": "matched",
+                },
+            }
+
+    merged = _merge_patch_with_current(Store(), {
+        "source_key": "bluejetty",
+        "external_id": "app-1",
+        "icon_url": "https://generic.example/favicon.png",
+        "developer": "Unverified Page Author",
+        "description": "Official description",
+        "metadata_json": {
+            "structured_social_proof": {
+                "rating": {"value": 3.2, "count": 2, "source": "generic page"},
+                "reviews": [{"text": "Verified review"}],
+            },
+            "generic_detail_status": "enriched",
+        },
+    })
+    assert merged["icon_url"] == "https://official.example/icon.png"
+    assert merged["developer"] == "Verified Publisher"
+    assert merged["description"] == "Official description"
+    proof = merged["metadata_json"]["structured_social_proof"]
+    assert proof["rating"]["value"] == 4.8
+    assert proof["rating"]["count"] == 40
+    assert proof["reviews"] == [{"text": "Verified review"}]
+    assert merged["metadata_json"]["apple_lookup_status"] == "matched"
+
+
 def test_catalogue_quality_counts_ratings_and_reviews_from_structured_social_proof(tmp_path):
     from github_catalog_store import GitHubCatalogueStore, _quality_snapshot
 
