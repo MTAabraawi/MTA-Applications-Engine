@@ -158,9 +158,12 @@ async def run() -> dict:
     for row in rows:
         if row.get("source_key") != "bluejetty" or row.get("platform") != "ios":
             continue
-        if not any(not row.get(field) for field in FILL_FIELDS):
-            continue
         metadata = metadata_object(row.get("metadata_json"))
+        social = metadata.get("apple_listing_social_proof")
+        has_rating = isinstance(social, dict) and social.get("rating") is not None
+        missing_core_fields = any(not row.get(field) for field in FILL_FIELDS)
+        if not missing_core_fields and has_rating:
+            continue
         if not retry_due(metadata, now):
             continue
         ids = apple_listing_ids(row, default_country)
@@ -248,6 +251,16 @@ async def run() -> dict:
                                     key: value for key, value in social.items()
                                     if value is not None and value != []
                                 }
+                                if social.get("rating") is not None:
+                                    metadata["structured_social_proof"] = {
+                                        "rating": {
+                                            "value": social.get("rating"),
+                                            "count": social.get("rating_count"),
+                                            "source": "Apple App Store public lookup API",
+                                        },
+                                        "reviews": [],
+                                        "source_url": metadata["apple_lookup_source_url"],
+                                    }
                         updated["metadata_json"] = metadata
                         updates.append(updated)
             if updates:
