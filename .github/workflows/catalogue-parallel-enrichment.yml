@@ -13,6 +13,7 @@ on:
       - "scripts/enrich_catalogue_batch.py"
       - "scripts/enrich_bluejetty_apple_lookup.py"
       - "scripts/apply_catalogue_enrichment_batches.py"
+      - "scripts/run_unified_catalogue.py"
       - "tests/test_fedora_detail_parser.py"
       - "scripts/enrich_bluejetty_apple_lookup.py"
       - "tests/test_bluejetty_apple_lookup.py"
