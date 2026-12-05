@@ -13,6 +13,8 @@ on:
       - "scripts/enrich_catalogue_batch.py"
       - "scripts/apply_catalogue_enrichment_batches.py"
       - "tests/test_fedora_detail_parser.py"
+      - "tests/test_unified_catalogue_pipeline.py"
+      - "github_catalog_store.py"
   workflow_dispatch:
     inputs:
       source_batch_size:
@@ -294,10 +296,12 @@ jobs:
               f"- App URL coverage: **{q['app_url']['percent']}%**",
               f"- Summary coverage: **{q['summary']['percent']}%**",
               f"- License coverage: **{q['license']['percent']}%**",
+              f"- Rating coverage: **{q['rating']['percent']}%**",
+              f"- Review coverage: **{q['reviews']['percent']}%**",
               "",
               "### Per-source records and metadata coverage",
               "",
-              "| Source | Records | Icons | Description | Developer | Category | License | App URL |",
+              "| Source | Records | Icons | Description | Developer | Category | License | App URL | Ratings | Reviews |",
               "|---|---:|---:|---:|---:|---:|---:|---:|",
           ]
           for source, item in sorted(stats["quality"]["sources"].items()):
@@ -306,7 +310,7 @@ jobs:
                   f"| {source} | {item['total']:,} | {fields['icon_url']['percent']}% | "
                   f"{fields['description']['percent']}% | {fields['developer']['percent']}% | "
                   f"{fields['category']['percent']}% | {fields['license']['percent']}% | "
-                  f"{fields['app_url']['percent']}% |"
+                  f"{fields['app_url']['percent']}% | {fields['rating']['percent']}% | {fields['reviews']['percent']}% |"
               )
           Path("catalogue-audit-summary.md").write_text("\n".join(lines) + "\n")
           Path(__import__("os").environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(lines) + "\n")
