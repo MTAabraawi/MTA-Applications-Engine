@@ -112,6 +112,18 @@ def _quality_snapshot(records: Iterable[dict]) -> dict:
         source = str(record.get("source_key") or "unknown")
         item = by_source.setdefault(source, {"total": 0, "counts": {field: 0 for field in fields}})
         item["total"] += 1
+        metadata = record.get("metadata_json")
+        if isinstance(metadata, str):
+            try:
+                metadata = json.loads(metadata)
+            except (TypeError, ValueError):
+                metadata = {}
+        proof = metadata.get("structured_social_proof", {}) if isinstance(metadata, dict) else {}
+        if isinstance(proof, dict):
+            if _has_value(proof.get("rating")):
+                item["counts"]["rating"] += 1
+            if isinstance(proof.get("reviews"), list) and proof.get("reviews"):
+                item["counts"]["reviews"] += 1
         for field in fields:
             value = record.get(field)
             if _has_value(value) and (not field.endswith("_url") or str(value).lower().startswith("https://")):
@@ -254,7 +266,7 @@ class GitHubCatalogueStore:
         browse_platforms: dict[str, list[tuple[tuple[str, ...], str]]] = {}
         browse_pairs: dict[tuple[str, str], list[tuple[tuple[str, ...], str]]] = {}
         field_counts: dict[str, int] = {name: 0 for name in (
-            "icon_url", "description", "summary", "developer", "category", "license", "app_url", "source_url"
+            "icon_url", "description", "summary", "developer", "category", "license", "app_url", "source_url", "rating", "reviews"
         )}
         ai_discovery = {"discovery_languages": {}, "verified_origin_countries": {}, "catalog_types": {}}
         total = 0
@@ -289,6 +301,12 @@ class GitHubCatalogueStore:
                 except (TypeError, ValueError):
                     metadata = {}
             if isinstance(metadata, dict):
+                proof = metadata.get("structured_social_proof", {})
+                if isinstance(proof, dict):
+                    if _has_value(proof.get("rating")):
+                        field_counts["rating"] += 1
+                    if isinstance(proof.get("reviews"), list) and proof.get("reviews"):
+                        field_counts["reviews"] += 1
                 discovery_language = metadata.get("discovery_language")
                 if _has_value(discovery_language):
                     key_language = str(discovery_language).strip()
