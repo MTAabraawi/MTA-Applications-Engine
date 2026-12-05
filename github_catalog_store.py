@@ -419,6 +419,7 @@ class GitHubCatalogueStore:
             "platforms": dict(snapshot.get("platforms") or {}),
             "sources": dict(snapshot.get("sources") or {}),
             "ai_discovery": dict(snapshot.get("ai_discovery") or {}),
+            "quality": dict(snapshot.get("quality") or {}),
             "metadata_only": True,
             "storage": "git-json-shards",
         }
