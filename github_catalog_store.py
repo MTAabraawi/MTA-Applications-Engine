@@ -107,7 +107,7 @@ def _search_query_prefixes(value: str) -> set[str]:
 
 def _quality_snapshot(records: Iterable[dict]) -> dict:
     by_source: dict[str, dict] = {}
-    fields = ("icon_url", "description", "summary", "developer", "category", "license", "app_url", "source_url")
+    fields = ("icon_url", "description", "summary", "developer", "category", "license", "app_url", "source_url", "rating", "reviews")
     for record in records:
         source = str(record.get("source_key") or "unknown")
         item = by_source.setdefault(source, {"total": 0, "counts": {field: 0 for field in fields}})
