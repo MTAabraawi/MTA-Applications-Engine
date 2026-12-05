@@ -302,7 +302,7 @@ jobs:
               "### Per-source records and metadata coverage",
               "",
               "| Source | Records | Icons | Description | Developer | Category | License | App URL | Ratings | Reviews |",
-              "|---|---:|---:|---:|---:|---:|---:|---:|",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
           ]
           for source, item in sorted(stats["quality"]["sources"].items()):
               fields = item["fields"]
