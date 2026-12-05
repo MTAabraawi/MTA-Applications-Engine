@@ -130,9 +130,10 @@ def parse_official_metadata(html, page_url):
          )),
         None,
     )
-    image = icon_href or first("og:image", "og:image:url", "twitter:image", "twitter:image:src")
-    if image:
-        image_url = urljoin(page_url, image)
+    # Social preview images are frequently banners; accept only an explicit
+    # rel=icon / apple-touch-icon declaration as an application icon.
+    if icon_href:
+        image_url = urljoin(page_url, icon_href)
         if valid_https(image_url):
             result["icon_url"] = image_url
 
@@ -169,12 +170,8 @@ def parse_official_metadata(html, page_url):
                 app_url = named(node.get("url"))
                 if isinstance(app_url, str) and valid_https(urljoin(page_url, app_url)):
                     result.setdefault("app_url", urljoin(page_url, app_url))
-                image_value = node.get("image")
-                if isinstance(image_value, list):
-                    image_value = image_value[0] if image_value else None
-                image_value = named(image_value)
-                if isinstance(image_value, str) and valid_https(urljoin(page_url, image_value)):
-                    result.setdefault("icon_url", urljoin(page_url, image_value))
+                # Schema.org image may be a screenshot or promotional banner;
+                # do not promote it to an app icon without an explicit icon link.
                 rating = node.get("aggregateRating")
                 if isinstance(rating, dict):
                     rating_value = rating.get("ratingValue")
@@ -205,6 +202,15 @@ def _metadata_object(value):
     return value if isinstance(value, dict) else {}
 
 
+def _needs_social_proof(metadata):
+    proof = metadata.get("structured_social_proof")
+    if not isinstance(proof, dict):
+        return True
+    rating = proof.get("rating")
+    reviews = proof.get("reviews")
+    return not isinstance(rating, dict) or not rating.get("value") or not isinstance(reviews, list) or not reviews
+
+
 def _retry_due(metadata, now):
     attempt = metadata.get("generic_detail_last_attempt_at")
     if not attempt:
@@ -229,7 +235,7 @@ async def enrich(store: GitHubCatalogueStore) -> dict:
             continue
         missing = any(not row.get(field) for field in FIELDS)
         metadata = _metadata_object(row.get("metadata_json"))
-        if missing and _retry_due(metadata, now):
+        if (missing or _needs_social_proof(metadata)) and _retry_due(metadata, now):
             by_source.setdefault(row.get("source_key") or "unknown", []).append(row)
 
     per_source_limit = max(1, min(int(os.getenv("GENERIC_DETAIL_BATCH_PER_SOURCE", "1000")), 1000))
