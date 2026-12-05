@@ -25,7 +25,7 @@ from github_catalog_store import GitHubCatalogueStore
 
 QUALITY_FIELDS = (
     "icon_url", "app_url", "description", "summary", "developer",
-    "category", "license", "source_url",
+    "category", "license", "source_url", "rating", "reviews",
 )
 
 
@@ -42,11 +42,29 @@ def build_source_quality(records: list[dict]) -> dict:
     for source, rows in sorted(grouped.items()):
         fields = {}
         for field in QUALITY_FIELDS:
-            present = sum(
-                1 for row in rows
-                if has_value(row.get(field))
-                and (not field.endswith("_url") or str(row.get(field)).startswith("https://"))
-            )
+            if field in {"rating", "reviews"}:
+                def has_social_proof(row):
+                    metadata = _metadata_object(row.get("metadata_json"))
+                    proof = metadata.get("structured_social_proof", {})
+                    if not isinstance(proof, dict):
+                        proof = {}
+                    if field == "rating":
+                        rating = proof.get("rating")
+                        return has_value(rating) and (
+                            not isinstance(rating, dict) or has_value(rating.get("value"))
+                        )
+                    reviews = proof.get("reviews")
+                    return isinstance(reviews, list) and any(
+                        isinstance(review, dict) and has_value(review.get("text"))
+                        for review in reviews
+                    )
+                present = sum(1 for row in rows if has_social_proof(row))
+            else:
+                present = sum(
+                    1 for row in rows
+                    if has_value(row.get(field))
+                    and (not field.endswith("_url") or str(row.get(field)).startswith("https://"))
+                )
             fields[field] = {
                 "present": present,
                 "missing": len(rows) - present,
