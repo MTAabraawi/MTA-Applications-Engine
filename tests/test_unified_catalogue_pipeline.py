@@ -75,7 +75,7 @@ def test_official_page_parser_uses_explicit_meta_and_schema_org_only():
     <html><head>
       <meta name="description" content="Official application description">
       <meta name="author" content="Publisher Ltd">
-      <meta property="og:image" content="https://cdn.example/app.png">
+      <link rel="icon" href="https://cdn.example/app.png">
       <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"SoftwareApplication",
        "name":"Example","applicationCategory":"Utilities","license":"MIT",
@@ -91,6 +91,18 @@ def test_official_page_parser_uses_explicit_meta_and_schema_org_only():
     assert result["app_url"] == "https://publisher.example/product"
     assert result["category"] == "Utilities"
     assert result["_rating"] == {"value": "4.7", "count": "125"}
+
+
+def test_official_page_parser_rejects_social_preview_as_app_icon_and_copyright_as_license():
+    from scripts.enrich_catalogue_official_pages import parse_official_metadata
+
+    result = parse_official_metadata(
+        '<meta property="og:image" content="https://cdn.example/banner.png">'
+        '<meta name="copyright" content="Copyright Example Ltd">',
+        "https://store.example/app",
+    )
+    assert "icon_url" not in result
+    assert "license" not in result
 
 
 def test_official_page_parser_does_not_accept_http_images_or_guess_reviews():
@@ -163,3 +175,31 @@ def test_source_batch_candidate_selection_is_scoped_and_resumable():
 
     selected = candidates_for_source([due, recent, other, invalid], "flathub", now)
     assert [row["external_id"] for row in selected] == ["due"]
+
+
+def test_catalogue_quality_counts_ratings_and_reviews_from_structured_social_proof(tmp_path):
+    from github_catalog_store import GitHubCatalogueStore
+
+    store = GitHubCatalogueStore(tmp_path / "catalogue")
+    store.upsert_many([
+        {
+            "source_key": "sample", "external_id": "one", "name": "One",
+            "source_url": "https://example.org/one",
+            "metadata_json": {"structured_social_proof": {
+                "rating": {"value": "4.8", "count": 20},
+                "reviews": [{"text": "Useful", "source": "https://example.org/one"}],
+            }},
+        },
+        {
+            "source_key": "sample", "external_id": "two", "name": "Two",
+            "source_url": "https://example.org/two",
+            "metadata_json": {"structured_social_proof": {"reviews": []}},
+        },
+    ])
+    stats = store.rebuild_indexes()
+    fields = stats["quality"]["fields"]
+    assert fields["rating"]["present"] == 1
+    assert fields["reviews"]["present"] == 1
+    source_fields = stats["quality"]["sources"]["sample"]["fields"]
+    assert source_fields["rating"]["present"] == 1
+    assert source_fields["reviews"]["present"] == 1
