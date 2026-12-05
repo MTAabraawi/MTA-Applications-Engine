@@ -192,8 +192,8 @@ jobs:
     name: Enrich Blue Jetty iOS apps from exact Apple listing IDs
     needs:
       - preflight
+      - preflight
       - source-specific-details
-      - bluejetty-apple-lookup
       - generic-source-enrichment
     if: ${{ always() && needs.preflight.result == 'success' && needs.source-specific-details.result == 'success' && needs.generic-source-enrichment.result == 'success' }}
     runs-on: ubuntu-latest
