@@ -236,3 +236,30 @@ def test_catalogue_quality_counts_ratings_and_reviews_from_structured_social_pro
     source_fields = stats["quality"]["sources"]["sample"]["fields"]
     assert source_fields["rating"]["present"] == 1
     assert source_fields["reviews"]["present"] == 1
+
+
+def test_unified_quality_report_counts_verified_ratings_and_review_comments_per_store():
+    rows = [
+        {
+            "source_key": "bluejetty", "external_id": "one",
+            "metadata_json": {"structured_social_proof": {
+                "rating": {"value": "4.7", "count": 90},
+                "reviews": [{"text": "Reliable app", "author": "User"}],
+            }},
+        },
+        {
+            "source_key": "bluejetty", "external_id": "two",
+            "metadata_json": {"structured_social_proof": {"reviews": []}},
+        },
+        {
+            "source_key": "fdroid", "external_id": "three",
+            "metadata_json": {},
+        },
+    ]
+    report = build_source_quality(rows)
+    assert report["bluejetty"]["fields"]["rating"]["present"] == 1
+    assert report["bluejetty"]["fields"]["rating"]["missing"] == 1
+    assert report["bluejetty"]["fields"]["reviews"]["present"] == 1
+    assert report["bluejetty"]["fields"]["reviews"]["missing"] == 1
+    assert report["fdroid"]["fields"]["rating"]["missing"] == 1
+    assert report["fdroid"]["fields"]["reviews"]["missing"] == 1
