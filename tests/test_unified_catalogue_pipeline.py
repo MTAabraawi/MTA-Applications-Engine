@@ -177,6 +177,39 @@ def test_source_batch_candidate_selection_is_scoped_and_resumable():
     assert [row["external_id"] for row in selected] == ["due"]
 
 
+def test_official_page_parser_extracts_verified_ratings_and_review_comments():
+    from scripts.enrich_catalogue_official_pages import parse_official_metadata
+
+    html = """
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@graph":[
+        {"@type":"SoftwareApplication","name":"Example",
+         "aggregateRating":{"ratingValue":"4.6","ratingCount":"84"}},
+        {"@type":"Review","reviewBody":"Stable and useful",
+         "author":{"@type":"Person","name":"Reviewer"},
+         "reviewRating":{"ratingValue":"5"}}
+      ]
+    }
+    </script>
+    """
+    result = parse_official_metadata(html, "https://store.example/app")
+    assert result["_rating"] == {"value": "4.6", "count": "84"}
+    assert result["_reviews"][0]["text"] == "Stable and useful"
+    assert result["_reviews"][0]["author"] == "Reviewer"
+
+
+def test_social_proof_missing_records_are_candidates_even_when_core_fields_exist():
+    from scripts.enrich_catalogue_official_pages import _needs_social_proof
+
+    assert _needs_social_proof({}) is True
+    assert _needs_social_proof({"structured_social_proof": {
+        "rating": {"value": "4.5", "count": 10},
+        "reviews": [{"text": "Useful"}],
+    }}) is False
+
+
 def test_catalogue_quality_counts_ratings_and_reviews_from_structured_social_proof(tmp_path):
     from github_catalog_store import GitHubCatalogueStore
 
