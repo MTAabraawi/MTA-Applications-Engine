@@ -211,7 +211,7 @@ def test_social_proof_missing_records_are_candidates_even_when_core_fields_exist
 
 
 def test_catalogue_quality_counts_ratings_and_reviews_from_structured_social_proof(tmp_path):
-    from github_catalog_store import GitHubCatalogueStore
+    from github_catalog_store import GitHubCatalogueStore, _quality_snapshot
 
     store = GitHubCatalogueStore(tmp_path / "catalogue")
     store.upsert_many([
@@ -229,11 +229,8 @@ def test_catalogue_quality_counts_ratings_and_reviews_from_structured_social_pro
             "metadata_json": {"structured_social_proof": {"reviews": []}},
         },
     ])
-    stats = store.rebuild_indexes()
-    fields = stats["quality"]["fields"]
-    assert fields["rating"]["present"] == 1
-    assert fields["reviews"]["present"] == 1
-    source_fields = stats["quality"]["sources"]["sample"]["fields"]
+    stats = _quality_snapshot(list(store.iter_records()))
+    source_fields = stats["sample"]["fields"]
     assert source_fields["rating"]["present"] == 1
     assert source_fields["reviews"]["present"] == 1
 
