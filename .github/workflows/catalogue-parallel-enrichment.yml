@@ -11,6 +11,7 @@ on:
       - "scripts/enrich_github_catalog.py"
       - "scripts/enrich_catalogue_official_pages.py"
       - "scripts/enrich_catalogue_batch.py"
+      - "scripts/enrich_bluejetty_apple_lookup.py"
       - "scripts/apply_catalogue_enrichment_batches.py"
       - "tests/test_fedora_detail_parser.py"
       - "scripts/enrich_bluejetty_apple_lookup.py"
@@ -117,9 +118,51 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  bluejetty-apple-lookup:
+    name: Enrich Blue Jetty iOS listings through exact Apple IDs
+    needs: source-specific-details
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      contents: write
+    env:
+      MTA_STORAGE_BACKEND: github
+      MTA_GIT_CHECKPOINT: "true"
+      GITHUB_CATALOGUE_DIR: catalogue_data
+      APPLE_LOOKUP_BATCH_SIZE: "100"
+      APPLE_LOOKUP_CONCURRENCY: "3"
+      APPLE_LOOKUP_MAX_RUNTIME_MINUTES: "300"
+    steps:
+      - name: Check out selected development branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Enrich Blue Jetty iOS records using exact App Store listing IDs
+        run: python scripts/enrich_bluejetty_apple_lookup.py | tee run-reports/bluejetty-apple-lookup.json
+      - name: Upload Apple lookup report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mta-bluejetty-apple-lookup-report
+          path: run-reports/bluejetty-apple-lookup.json
+          if-no-files-found: warn
+          retention-days: 14
+
   generic-source-enrichment:
     name: Enrich official metadata — ${{ matrix.source }}
-    needs: source-specific-details
+    needs:
+      - source-specific-details
+      - bluejetty-apple-lookup
     runs-on: ubuntu-latest
     timeout-minutes: 350
     permissions:
@@ -191,8 +234,9 @@ jobs:
     needs:
       - preflight
       - source-specific-details
+      - bluejetty-apple-lookup
       - generic-source-enrichment
-    if: ${{ always() && needs.preflight.result == 'success' && needs.source-specific-details.result == 'success' && needs.generic-source-enrichment.result == 'success' }}
+    if: ${{ always() && needs.preflight.result == 'success' && needs.source-specific-details.result == 'success' && needs.bluejetty-apple-lookup.result == 'success' && needs.generic-source-enrichment.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     permissions:
@@ -287,6 +331,7 @@ jobs:
     needs:
       - preflight
       - source-specific-details
+      - bluejetty-apple-lookup
       - generic-source-enrichment
       - official-page-details
     if: ${{ always() && needs.preflight.result == 'success' && needs.source-specific-details.result == 'success' && needs.generic-source-enrichment.result != 'cancelled' && needs.official-page-details.result == 'success' }}
