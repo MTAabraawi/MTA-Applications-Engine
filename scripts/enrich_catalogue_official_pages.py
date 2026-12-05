@@ -116,7 +116,7 @@ def parse_official_metadata(html, page_url):
     if category:
         result["category"] = category[:500]
 
-    license_value = first("license", "dcterms.license", "copyright")
+    # Copyright notices are not software licenses; never infer a license from them.\n    license_value = first("license", "dcterms.license")
     if license_value and "http" not in license_value.lower():
         result["license"] = license_value[:300]
 
