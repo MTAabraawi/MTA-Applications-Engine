@@ -23,7 +23,7 @@ import httpx
 
 from github_catalog_store import GitHubCatalogueStore
 from scripts.enrich_catalogue_official_pages import (
-    FIELDS, USER_AGENT, _metadata_object, _retry_due,
+    FIELDS, USER_AGENT, _metadata_object, _needs_social_proof, _retry_due,
     parse_official_metadata, valid_https,
 )
 
@@ -35,9 +35,12 @@ def candidates_for_source(records, source_key: str, now: datetime) -> list[dict]
     for row in records:
         if row.get("source_key") != source_key or not valid_https(row.get("source_url")):
             continue
-        if not any(not row.get(field) for field in FIELDS):
+        metadata = _metadata_object(row.get("metadata_json"))
+        missing_fields = any(not row.get(field) for field in FIELDS)
+        missing_social_proof = _needs_social_proof(metadata)
+        if not missing_fields and not missing_social_proof:
             continue
-        if _retry_due(_metadata_object(row.get("metadata_json")), now):
+        if _retry_due(metadata, now):
             selected.append(row)
     selected.sort(key=lambda row: str(
         _metadata_object(row.get("metadata_json")).get("generic_detail_last_attempt_at") or ""
