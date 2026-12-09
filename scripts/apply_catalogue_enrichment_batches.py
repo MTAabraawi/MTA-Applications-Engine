@@ -1,4 +1,4 @@
-"""Apply independent source-worker JSONL patches in one serial collector."""
+"""Apply independent source-worker JSONL patches with shard-cached reads."""
 from __future__ import annotations
 
 import json
@@ -31,8 +31,7 @@ def _merge_missing(existing, incoming):
     return existing
 
 
-def _merge_patch_with_current(store, patch):
-    current = store.get(patch["source_key"], patch["external_id"])
+def _merge_patch_with_current(current, patch):
     if not current:
         return patch
     merged = dict(current)
@@ -59,7 +58,25 @@ def main() -> dict:
         source_summaries.append(json.loads(path.read_text(encoding="utf-8")))
 
     store = GitHubCatalogueStore(os.getenv("GITHUB_CATALOGUE_DIR", "catalogue_data"))
-    merged_patches = [_merge_patch_with_current(store, patch) for patch in patches]
+
+    # A patch set may contain tens of thousands of rows. Calling store.get()
+    # for every row repeatedly parses the same JSON shard, creating an O(N)
+    # full-shard-read bottleneck. Cache each touched shard exactly once.
+    shard_cache = {}
+    merged_patches = []
+    for patch in patches:
+        source = str(patch.get("source_key") or "").strip()
+        external = str(patch.get("external_id") or "").strip()
+        if not source or not external:
+            merged_patches.append(patch)
+            continue
+        key = f"{source}:{external}"
+        shard_number = store._shard_number(key)
+        if shard_number not in shard_cache:
+            shard_cache[shard_number] = store._read_shard(shard_number)
+        current = shard_cache[shard_number].get(key)
+        merged_patches.append(_merge_patch_with_current(current, patch))
+
     result = store.upsert_many(merged_patches, rebuild_indexes=False) if merged_patches else {
         "inserted": 0, "updated": 0, "unchanged": 0, "skipped": 0
     }
@@ -69,6 +86,7 @@ def main() -> dict:
 
     summary = {
         "patch_records": len(patches),
+        "cached_shards": len(shard_cache),
         "store_write": result,
         "source_jobs": len(source_summaries),
         "sources": source_summaries,
