@@ -31,7 +31,13 @@ def _merge_missing(existing, incoming):
     return existing
 
 
-def _merge_patch_with_current(current, patch):
+def _merge_patch_with_current(store_or_current, patch):
+    # Keep the original store-based helper contract for existing callers/tests;
+    # the collector passes a cached record to avoid repeated shard reads.
+    if hasattr(store_or_current, "get"):
+        current = store_or_current.get(patch["source_key"], patch["external_id"])
+    else:
+        current = store_or_current
     if not current:
         return patch
     merged = dict(current)
