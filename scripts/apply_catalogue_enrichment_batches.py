@@ -31,6 +31,22 @@ def _merge_missing(existing, incoming):
     return existing
 
 
+def _coerce_current_record(current, key):
+    """Normalize legacy JSON-encoded shard values without masking corrupt data."""
+    if isinstance(current, str):
+        try:
+            current = json.loads(current)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"Catalogue record {key!r} is a non-JSON string") from exc
+    if current is None:
+        return None
+    if not isinstance(current, dict):
+        raise ValueError(
+            f"Catalogue record {key!r} must be an object; found {type(current).__name__}"
+        )
+    return current
+
+
 def _merge_patch_with_current(store_or_current, patch):
     # Keep the original store-based helper contract for existing callers/tests;
     # the collector passes a cached record to avoid repeated shard reads.
@@ -38,6 +54,9 @@ def _merge_patch_with_current(store_or_current, patch):
         current = store_or_current.get(patch["source_key"], patch["external_id"])
     else:
         current = store_or_current
+    current = _coerce_current_record(
+        current, f"{patch.get('source_key', '')}:{patch.get('external_id', '')}"
+    )
     if not current:
         return patch
     merged = dict(current)
