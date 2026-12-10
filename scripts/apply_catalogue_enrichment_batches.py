@@ -33,7 +33,12 @@ def _merge_missing(existing, incoming):
 
 def _coerce_current_record(current, key):
     """Normalize legacy JSON-encoded shard values without masking corrupt data."""
-    if isinstance(current, str):
+    # Some older shards contain JSON-encoded records inside the shard's
+    # outer JSON object. Decode repeatedly (bounded) to support both legacy
+    # and current records, while rejecting scalar/corrupt payloads.
+    for _ in range(3):
+        if not isinstance(current, str):
+            break
         try:
             current = json.loads(current)
         except (TypeError, ValueError) as exc:
@@ -42,7 +47,7 @@ def _coerce_current_record(current, key):
         return None
     if not isinstance(current, dict):
         raise ValueError(
-            f"Catalogue record {key!r} must be an object; found {type(current).__name__}"
+            f"Catalogue record {key!r} must decode to an object; found {type(current).__name__}"
         )
     return current
 
