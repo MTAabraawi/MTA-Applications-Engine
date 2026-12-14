@@ -303,3 +303,47 @@ def test_unified_quality_report_counts_verified_ratings_and_review_comments_per_
     assert report["bluejetty"]["fields"]["reviews"]["missing"] == 1
     assert report["fdroid"]["fields"]["rating"]["missing"] == 1
     assert report["fdroid"]["fields"]["reviews"]["missing"] == 1
+
+
+
+def test_patch_merge_preserves_legacy_plain_string_record_without_aborting():
+    from scripts.apply_catalogue_enrichment_batches import _merge_patch_with_current
+
+    merged = _merge_patch_with_current("community/kcalutils-dev", {
+        "source_key": "alpine-linux",
+        "external_id": "community/kcalutils-dev",
+        "name": "kcalutils-dev",
+        "source_url": "https://pkgs.alpinelinux.org/package/edge/community/x86_64/kcalutils-dev",
+        "description": "Verified package description",
+        "metadata_json": {"version": "26.08.3-r0"},
+    })
+
+    assert merged["name"] == "kcalutils-dev"
+    assert merged["source_url"].startswith("https://")
+    assert merged["description"] == "Verified package description"
+    assert merged["metadata_json"]["legacy_scalar_record"] == "community/kcalutils-dev"
+    assert merged["metadata_json"]["version"] == "26.08.3-r0"
+
+
+def test_patch_merge_decodes_json_encoded_legacy_object():
+    import json
+    from scripts.apply_catalogue_enrichment_batches import _merge_patch_with_current
+
+    current = {
+        "source_key": "sample",
+        "external_id": "app-1",
+        "name": "Existing app",
+        "source_url": "https://example.org/app",
+        "metadata_json": {"verified": True},
+    }
+    merged = _merge_patch_with_current(json.dumps(json.dumps(current)), {
+        "source_key": "sample",
+        "external_id": "app-1",
+        "description": "New official description",
+        "metadata_json": {"new_field": "value"},
+    })
+
+    assert merged["name"] == "Existing app"
+    assert merged["description"] == "New official description"
+    assert merged["metadata_json"]["verified"] is True
+    assert merged["metadata_json"]["new_field"] == "value"
