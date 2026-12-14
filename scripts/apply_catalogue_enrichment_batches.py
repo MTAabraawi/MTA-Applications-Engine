@@ -32,24 +32,30 @@ def _merge_missing(existing, incoming):
 
 
 def _coerce_current_record(current, key):
-    """Normalize legacy JSON-encoded shard values without masking corrupt data."""
-    # Some older shards contain JSON-encoded records inside the shard's
-    # outer JSON object. Decode repeatedly (bounded) to support both legacy
-    # and current records, while rejecting scalar/corrupt payloads.
+    """Normalize legacy shard values while preserving non-object payloads."""
+    if current is None:
+        return None
+    original = current
+    # Older catalogue snapshots may contain JSON-encoded objects. Decode a
+    # bounded number of layers, but do not abort the entire enrichment batch
+    # when a legacy scalar (for example a plain package identifier) is found.
     for _ in range(3):
         if not isinstance(current, str):
             break
         try:
             current = json.loads(current)
-        except (TypeError, ValueError) as exc:
-            raise ValueError(f"Catalogue record {key!r} is a non-JSON string") from exc
+        except (TypeError, ValueError):
+            # Keep the original value below as opaque legacy data.
+            current = original
+            break
+    if isinstance(current, dict):
+        return current
     if current is None:
         return None
-    if not isinstance(current, dict):
-        raise ValueError(
-            f"Catalogue record {key!r} must decode to an object; found {type(current).__name__}"
-        )
-    return current
+    # Preserve the exact legacy payload instead of discarding it or treating
+    # it as a mapping. The incoming verified patch will supply the canonical
+    # record fields; this marker retains the old value for later inspection.
+    return {"metadata_json": {"legacy_scalar_record": original}}
 
 
 def _merge_patch_with_current(store_or_current, patch):
