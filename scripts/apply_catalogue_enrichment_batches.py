@@ -74,7 +74,7 @@ def _merge_patch_with_current(store_or_current, patch):
     for key, value in patch.items():
         if key == "metadata_json":
             merged[key] = _merge_missing(current.get(key) or {}, value or {})
-        elif key in {"source_key", "external_id", "name", "source_url"}:
+        elif key in {"source_key", "external_id"}:
             continue
         elif not _has_value(merged.get(key)) and _has_value(value):
             merged[key] = value
