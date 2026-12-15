@@ -197,19 +197,27 @@ class GitHubCatalogueStore:
             item = {field: incoming.get(field) for field in FIELDS if field in incoming}
             item["source_key"], item["external_id"] = source, external
             item["metadata_json"] = item.get("metadata_json") or {}
-            item["first_seen_at"] = (old or {}).get("first_seen_at") or item.get("first_seen_at") or now
+            old_is_record = isinstance(old, dict)
+            old_record = dict(old) if old_is_record else {}
+            if old is not None and not old_is_record:
+                legacy = old_record.setdefault("metadata_json", {})
+                if not isinstance(legacy, dict):
+                    legacy = {"previous_metadata_json": legacy}
+                    old_record["metadata_json"] = legacy
+                legacy.setdefault("legacy_scalar_record", old)
+            item["first_seen_at"] = old_record.get("first_seen_at") or item.get("first_seen_at") or now
             item["updated_at"] = now
 
-            if old:
-                merged = dict(old)
+            if old is not None:
+                merged = dict(old_record)
                 for field, value in item.items():
                     if field == "metadata_json":
-                        merged[field] = _merge_metadata(old.get(field), value)
+                        merged[field] = _merge_metadata(old_record.get(field), value)
                     elif field in {"source_key", "external_id", "first_seen_at"}:
                         continue
                     elif _has_value(value):
                         merged[field] = value
-                comparable_old = {k: v for k, v in old.items() if k != "updated_at"}
+                comparable_old = {k: v for k, v in old_record.items() if k != "updated_at"}
                 comparable_new = {k: v for k, v in merged.items() if k != "updated_at"}
                 if comparable_old == comparable_new:
                     unchanged += 1
