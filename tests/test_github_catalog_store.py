@@ -205,3 +205,31 @@ def test_icon_crossmatch_covers_mobile_sources_beyond_bluejetty():
     assert updates[0]["source_key"] == "openuse"
     assert updates[0]["icon_url"] == "https://cdn.example.org/org-example-mobile.png"
     assert updates[0]["metadata_json"]["icon_crossmatch"]["provider_source"] == "fdroid"
+
+
+
+def test_upsert_migrates_legacy_scalar_record_without_losing_original_value(tmp_path):
+    store = GitHubCatalogueStore(tmp_path / "catalogue_data", shard_count=8)
+    key = "alpine-linux:community/kcalutils-dev"
+    shard_number = store._shard_number(key)
+    shard_path = store._shard_path(shard_number)
+    shard_path.parent.mkdir(parents=True, exist_ok=True)
+    shard_path.write_text(json.dumps({key: "community/kcalutils-dev"}), encoding="utf-8")
+
+    incoming = record(
+        source="alpine-linux",
+        external="community/kcalutils-dev",
+        platform="linux",
+        name="kcalutils-dev",
+        source_url="https://pkgs.alpinelinux.org/package/edge/community/x86_64/kcalutils-dev",
+        description="Verified package description",
+        metadata_json={"version": "26.08.3-r0"},
+    )
+    result = store.upsert_many([incoming], rebuild_indexes=False)
+
+    assert result["updated"] == 1
+    saved = store.get("alpine-linux", "community/kcalutils-dev")
+    assert saved["name"] == "kcalutils-dev"
+    assert saved["description"] == "Verified package description"
+    assert saved["metadata_json"]["legacy_scalar_record"] == "community/kcalutils-dev"
+    assert saved["metadata_json"]["version"] == "26.08.3-r0"
