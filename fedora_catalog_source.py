@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 from html.parser import HTMLParser
 from typing import Any
 from urllib.parse import urljoin, urlsplit
@@ -144,7 +145,7 @@ def parse_fedora_detail(page_html: str) -> dict[str, Any]:
     # (not an anchor), so link-only extraction misses it. Accept only an
     # explicit HTTPS URL following the literal Upstream label.
     visible_text = " ".join(" ".join(parser.visible_text).split())
-    upstream_match = re.search(r"\\bUpstream:\\s*(https://[^\\s<>]+)", visible_text, re.IGNORECASE)
+    upstream_match = re.search(r"\bUpstream:\s*(https://[^\s<>]+)", visible_text, re.IGNORECASE)
     if upstream_match:
         candidate = upstream_match.group(1).rstrip(".,;)")
         try:
@@ -175,7 +176,6 @@ def parse_fedora_detail(page_html: str) -> dict[str, Any]:
     # Fedora exposes license and maintainer labels in its official Package Info.
     # Maintainers remain provenance metadata; they are not assumed to be upstream developers.
     visible = " ".join(" ".join(parser.visible_text).split())
-    import re
     license_match = re.search(
         r"License\(s\):\s*(.+?)(?=\s+Maintainers?:|\s+Upstream:|$)",
         visible, flags=re.IGNORECASE,
