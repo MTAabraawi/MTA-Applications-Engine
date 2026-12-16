@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T09:04:17.125879+00:00",
+  "updated_at": "2026-12-16T19:51:34.030724+00:00",
   "storage": "github-native-json-shards",
   "record_count": 366751,
   "registered_store_count": 53,
@@ -588,9 +588,9 @@
           "percent": 100.0
         },
         "rating": {
-          "present": 3372,
-          "missing": 262,
-          "percent": 92.79
+          "present": 3373,
+          "missing": 261,
+          "percent": 92.82
         },
         "reviews": {
           "present": 0,
@@ -646,9 +646,9 @@
           "percent": 100.0
         },
         "rating": {
-          "present": 1638,
-          "missing": 1361,
-          "percent": 54.62
+          "present": 1640,
+          "missing": 1359,
+          "percent": 54.68
         },
         "reviews": {
           "present": 0,
@@ -664,9 +664,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 1431,
-          "missing": 19,
-          "percent": 98.69
+          "present": 1437,
+          "missing": 13,
+          "percent": 99.1
         },
         "app_url": {
           "present": 1369,
@@ -722,9 +722,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 98024,
-          "missing": 102032,
-          "percent": 49.0
+          "present": 98485,
+          "missing": 101571,
+          "percent": 49.23
         },
         "app_url": {
           "present": 200056,
@@ -762,9 +762,9 @@
           "percent": 100.0
         },
         "rating": {
-          "present": 97769,
-          "missing": 102287,
-          "percent": 48.87
+          "present": 98229,
+          "missing": 101827,
+          "percent": 49.1
         },
         "reviews": {
           "present": 0,
@@ -959,9 +959,9 @@
           "percent": 0.0
         },
         "app_url": {
-          "present": 59184,
-          "missing": 24377,
-          "percent": 70.83
+          "present": 59819,
+          "missing": 23742,
+          "percent": 71.59
         },
         "description": {
           "present": 83558,
