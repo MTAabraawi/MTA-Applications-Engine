@@ -82,8 +82,8 @@ jobs:
       GITHUB_CATALOGUE_DIR: catalogue_data
       BLUEJETTY_ENRICH_BATCH_SIZE: "500"
       FEDORA_ENRICH_BATCH_SIZE: "500"
-      # Retry still-incomplete Fedora records even when a recent prior attempt
-      # was stamped; the previous run had 0 candidates despite 0% icon coverage.
+      # One recovery pass for fields actually published by Fedora package pages.
+      # Per-package icons are not exposed by this source and are excluded from its queue.
       FEDORA_FORCE_RETRY: "true"
       ENRICH_CONCURRENCY: "8"
       ENRICHMENT_MAX_BATCHES: "1000"
