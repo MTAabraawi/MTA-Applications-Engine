@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T02:22:57.515803+00:00",
+  "updated_at": "2026-12-16T09:04:17.125879+00:00",
   "storage": "github-native-json-shards",
   "record_count": 366751,
   "registered_store_count": 53,
@@ -588,9 +588,9 @@
           "percent": 100.0
         },
         "rating": {
-          "present": 3370,
-          "missing": 264,
-          "percent": 92.74
+          "present": 3372,
+          "missing": 262,
+          "percent": 92.79
         },
         "reviews": {
           "present": 0,
@@ -646,9 +646,9 @@
           "percent": 100.0
         },
         "rating": {
-          "present": 1637,
-          "missing": 1362,
-          "percent": 54.58
+          "present": 1638,
+          "missing": 1361,
+          "percent": 54.62
         },
         "reviews": {
           "present": 0,
@@ -722,9 +722,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 97557,
-          "missing": 102499,
-          "percent": 48.76
+          "present": 98024,
+          "missing": 102032,
+          "percent": 49.0
         },
         "app_url": {
           "present": 200056,
@@ -732,19 +732,19 @@
           "percent": 100.0
         },
         "description": {
-          "present": 199746,
-          "missing": 310,
+          "present": 199747,
+          "missing": 309,
           "percent": 99.85
         },
         "summary": {
-          "present": 199746,
-          "missing": 310,
+          "present": 199747,
+          "missing": 309,
           "percent": 99.85
         },
         "developer": {
-          "present": 192043,
-          "missing": 8013,
-          "percent": 95.99
+          "present": 192052,
+          "missing": 8004,
+          "percent": 96.0
         },
         "category": {
           "present": 200056,
@@ -762,9 +762,9 @@
           "percent": 100.0
         },
         "rating": {
-          "present": 97304,
-          "missing": 102752,
-          "percent": 48.64
+          "present": 97769,
+          "missing": 102287,
+          "percent": 48.87
         },
         "reviews": {
           "present": 0,
@@ -1128,9 +1128,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 2707,
-          "missing": 41,
-          "percent": 98.51
+          "present": 2708,
+          "missing": 40,
+          "percent": 98.54
         },
         "app_url": {
           "present": 2748,
@@ -1138,14 +1138,14 @@
           "percent": 100.0
         },
         "description": {
-          "present": 2738,
-          "missing": 10,
-          "percent": 99.64
+          "present": 2739,
+          "missing": 9,
+          "percent": 99.67
         },
         "summary": {
-          "present": 2738,
-          "missing": 10,
-          "percent": 99.64
+          "present": 2739,
+          "missing": 9,
+          "percent": 99.67
         },
         "developer": {
           "present": 2748,
@@ -1650,9 +1650,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 5134,
-          "missing": 142,
-          "percent": 97.31
+          "present": 5275,
+          "missing": 1,
+          "percent": 99.98
         },
         "app_url": {
           "present": 5103,
