@@ -317,8 +317,11 @@ async def main():
     fedora_candidates = [
         row for row in records
         if row.get("source_key") == "fedora-packages"
+        # Fedora package pages do not publish per-application artwork. Do not
+        # repeatedly fetch 83k package pages just because icon_url is absent;
+        # enrich only fields the official page actually exposes.
         and due(
-            row, "fedora", 7, ("summary", "description", "license", "app_url", "icon_url"),
+            row, "fedora", 7, ("summary", "description", "license", "app_url"),
             force_retry=force_fedora_retry,
         )
     ]
