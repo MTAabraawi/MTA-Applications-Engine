@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-03T17:38:22.754630+00:00",
+  "updated_at": "2026-12-16T02:22:57.515803+00:00",
   "storage": "github-native-json-shards",
   "record_count": 366751,
   "registered_store_count": 53,
@@ -490,9 +490,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 28363,
-          "missing": 245,
-          "percent": 99.14
+          "present": 28562,
+          "missing": 46,
+          "percent": 99.84
         },
         "app_url": {
           "present": 27560,
@@ -528,6 +528,16 @@
           "present": 28608,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 28608,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 28608,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -553,9 +563,9 @@
           "percent": 100.0
         },
         "summary": {
-          "present": 3332,
-          "missing": 302,
-          "percent": 91.69
+          "present": 3492,
+          "missing": 142,
+          "percent": 96.09
         },
         "developer": {
           "present": 3634,
@@ -576,6 +586,16 @@
           "present": 3634,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 3370,
+          "missing": 264,
+          "percent": 92.74
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 3634,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -601,9 +621,9 @@
           "percent": 100.0
         },
         "summary": {
-          "present": 2642,
-          "missing": 357,
-          "percent": 88.1
+          "present": 2723,
+          "missing": 276,
+          "percent": 90.8
         },
         "developer": {
           "present": 2999,
@@ -624,6 +644,16 @@
           "present": 2999,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 1637,
+          "missing": 1362,
+          "percent": 54.58
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 2999,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -634,9 +664,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 1216,
-          "missing": 234,
-          "percent": 83.86
+          "present": 1431,
+          "missing": 19,
+          "percent": 98.69
         },
         "app_url": {
           "present": 1369,
@@ -672,6 +702,16 @@
           "present": 1450,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 1450,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 1450,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -682,9 +722,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 4254,
-          "missing": 195802,
-          "percent": 2.13
+          "present": 97557,
+          "missing": 102499,
+          "percent": 48.76
         },
         "app_url": {
           "present": 200056,
@@ -692,19 +732,19 @@
           "percent": 100.0
         },
         "description": {
-          "present": 199743,
-          "missing": 313,
-          "percent": 99.84
+          "present": 199746,
+          "missing": 310,
+          "percent": 99.85
         },
         "summary": {
-          "present": 199743,
-          "missing": 313,
-          "percent": 99.84
+          "present": 199746,
+          "missing": 310,
+          "percent": 99.85
         },
         "developer": {
-          "present": 191988,
-          "missing": 8068,
-          "percent": 95.97
+          "present": 192043,
+          "missing": 8013,
+          "percent": 95.99
         },
         "category": {
           "present": 200056,
@@ -720,6 +760,16 @@
           "present": 200056,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 97304,
+          "missing": 102752,
+          "percent": 48.64
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 200056,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "verified_source_specific_adapter",
@@ -768,6 +818,16 @@
           "present": 98,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 98,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 98,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -816,6 +876,16 @@
           "present": 25,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 25,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 25,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -831,9 +901,9 @@
           "percent": 99.96
         },
         "app_url": {
-          "present": 5052,
-          "missing": 18,
-          "percent": 99.64
+          "present": 5070,
+          "missing": 0,
+          "percent": 100.0
         },
         "description": {
           "present": 5070,
@@ -864,6 +934,16 @@
           "present": 5070,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 5070,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 5070,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -879,9 +959,9 @@
           "percent": 0.0
         },
         "app_url": {
-          "present": 59153,
-          "missing": 24408,
-          "percent": 70.79
+          "present": 59184,
+          "missing": 24377,
+          "percent": 70.83
         },
         "description": {
           "present": 83558,
@@ -912,6 +992,16 @@
           "present": 83561,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 83561,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 83561,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "verified_source_specific_adapter",
@@ -960,6 +1050,16 @@
           "present": 3222,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 3222,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 3222,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -975,9 +1075,9 @@
           "percent": 100.0
         },
         "app_url": {
-          "present": 3236,
-          "missing": 200,
-          "percent": 94.18
+          "present": 3436,
+          "missing": 0,
+          "percent": 100.0
         },
         "description": {
           "present": 3436,
@@ -1008,6 +1108,16 @@
           "present": 3436,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 3436,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 3436,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1018,9 +1128,9 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 2217,
-          "missing": 531,
-          "percent": 80.68
+          "present": 2707,
+          "missing": 41,
+          "percent": 98.51
         },
         "app_url": {
           "present": 2748,
@@ -1028,14 +1138,14 @@
           "percent": 100.0
         },
         "description": {
-          "present": 2670,
-          "missing": 78,
-          "percent": 97.16
+          "present": 2738,
+          "missing": 10,
+          "percent": 99.64
         },
         "summary": {
-          "present": 2670,
-          "missing": 78,
-          "percent": 97.16
+          "present": 2738,
+          "missing": 10,
+          "percent": 99.64
         },
         "developer": {
           "present": 2748,
@@ -1056,6 +1166,16 @@
           "present": 2748,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 2748,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 2748,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1104,6 +1224,16 @@
           "present": 173,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 173,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 173,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1152,6 +1282,16 @@
           "present": 7858,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 7858,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 7858,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1200,6 +1340,16 @@
           "present": 8746,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 8746,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 8746,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1248,6 +1398,16 @@
           "present": 577,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 577,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 577,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1296,6 +1456,16 @@
           "present": 1402,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 1402,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 1402,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1344,6 +1514,16 @@
           "present": 285,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 285,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 285,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1392,6 +1572,16 @@
           "present": 7,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 7,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 7,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1402,14 +1592,14 @@
       "integration_mode": "live_api",
       "quality": {
         "icon_url": {
-          "present": 979,
-          "missing": 9,
-          "percent": 99.09
+          "present": 980,
+          "missing": 8,
+          "percent": 99.19
         },
         "app_url": {
-          "present": 984,
-          "missing": 4,
-          "percent": 99.6
+          "present": 986,
+          "missing": 2,
+          "percent": 99.8
         },
         "description": {
           "present": 979,
@@ -1422,9 +1612,9 @@
           "percent": 100.0
         },
         "developer": {
-          "present": 94,
-          "missing": 894,
-          "percent": 9.51
+          "present": 122,
+          "missing": 866,
+          "percent": 12.35
         },
         "category": {
           "present": 988,
@@ -1440,6 +1630,16 @@
           "present": 988,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 988,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 988,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1488,6 +1688,16 @@
           "present": 5276,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 5276,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 5276,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1503,9 +1713,9 @@
           "percent": 99.86
         },
         "app_url": {
-          "present": 528,
-          "missing": 201,
-          "percent": 72.43
+          "present": 726,
+          "missing": 3,
+          "percent": 99.59
         },
         "description": {
           "present": 728,
@@ -1536,6 +1746,16 @@
           "present": 729,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 729,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 729,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1551,9 +1771,9 @@
           "percent": 100.0
         },
         "app_url": {
-          "present": 0,
-          "missing": 179,
-          "percent": 0.0
+          "present": 172,
+          "missing": 7,
+          "percent": 96.09
         },
         "description": {
           "present": 170,
@@ -1584,6 +1804,16 @@
           "present": 179,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 179,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 179,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1632,6 +1862,16 @@
           "present": 974,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 0,
+          "missing": 974,
+          "percent": 0.0
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 974,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
@@ -1680,6 +1920,16 @@
           "present": 4650,
           "missing": 0,
           "percent": 100.0
+        },
+        "rating": {
+          "present": 4308,
+          "missing": 342,
+          "percent": 92.65
+        },
+        "reviews": {
+          "present": 0,
+          "missing": 4650,
+          "percent": 0.0
         }
       },
       "detail_enrichment": "generic_official_page_adapter_available_for_https_source_urls",
