@@ -93,6 +93,29 @@ def test_official_page_parser_uses_explicit_meta_and_schema_org_only():
     assert result["_rating"] == {"value": "4.7", "count": "125"}
 
 
+def test_official_page_parser_accepts_only_google_play_app_artwork_as_icon():
+    from scripts.enrich_catalogue_official_pages import parse_official_metadata
+
+    play_result = parse_official_metadata(
+        '<meta property="og:image" content="https://play-lh.googleusercontent.com/app-icon=s0">'
+        '<meta property="og:title" content="Example App">',
+        "https://play.google.com/store/apps/details?id=org.example.app",
+    )
+    assert play_result["icon_url"] == "https://play-lh.googleusercontent.com/app-icon=s0"
+
+    unrelated_result = parse_official_metadata(
+        '<meta property="og:image" content="https://play-lh.googleusercontent.com/app-icon=s0">',
+        "https://publisher.example/app",
+    )
+    assert "icon_url" not in unrelated_result
+
+    wrong_cdn_result = parse_official_metadata(
+        '<meta property="og:image" content="https://cdn.example/banner.png">',
+        "https://play.google.com/store/apps/details?id=org.example.app",
+    )
+    assert "icon_url" not in wrong_cdn_result
+
+
 def test_official_page_parser_rejects_social_preview_as_app_icon_and_copyright_as_license():
     from scripts.enrich_catalogue_official_pages import parse_official_metadata
 
