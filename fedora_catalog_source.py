@@ -140,6 +140,20 @@ def parse_fedora_detail(page_html: str) -> dict[str, Any]:
                           "koschei.fedoraproject.org", "retrace.fedoraproject.org", "pagure.io"}:
             homepage = homepage or absolute
 
+    # Fedora's current Package Info renders the upstream URL as plain text
+    # (not an anchor), so link-only extraction misses it. Accept only an
+    # explicit HTTPS URL following the literal Upstream label.
+    visible_text = " ".join(" ".join(parser.visible_text).split())
+    upstream_match = re.search(r"\\bUpstream:\\s*(https://[^\\s<>]+)", visible_text, re.IGNORECASE)
+    if upstream_match:
+        candidate = upstream_match.group(1).rstrip(".,;)")
+        try:
+            parsed_upstream = urlsplit(candidate)
+            if parsed_upstream.scheme == "https" and parsed_upstream.hostname and not parsed_upstream.username and not parsed_upstream.password:
+                homepage = homepage or candidate
+        except ValueError:
+            pass
+
     releases: list[dict[str, str]] = []
     if parser.rows:
         headers = [value.casefold() for value in parser.rows[0]]
