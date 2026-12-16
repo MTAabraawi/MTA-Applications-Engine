@@ -138,6 +138,21 @@ def parse_official_metadata(html, page_url):
         if valid_https(image_url):
             result["icon_url"] = image_url
 
+    # Google Play's og:image is the app artwork on its canonical app-detail
+    # page. Accept it only on that exact page and only from Google's Play
+    # artwork CDN; generic social-preview images remain rejected elsewhere.
+    if not result.get("icon_url"):
+        parsed_page = urlsplit(page_url)
+        play_image = first("og:image")
+        if (
+            parsed_page.scheme == "https"
+            and parsed_page.hostname == "play.google.com"
+            and parsed_page.path.rstrip("/") == "/store/apps/details"
+            and valid_https(play_image)
+            and urlsplit(play_image).hostname == "play-lh.googleusercontent.com"
+        ):
+            result["icon_url"] = play_image
+
     canonical = next(
         (link.get("href") for link in parser.links
          if link.get("href") and "canonical" in str(link.get("rel") or "").casefold().split()),
