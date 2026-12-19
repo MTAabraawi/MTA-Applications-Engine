@@ -26,7 +26,7 @@ on:
       source_batch_size:
         description: "Records per source batch (10-1000)"
         required: false
-        default: "300"
+        default: "1000"
         type: string
       source_concurrency:
         description: "Concurrent official-page requests per source (1-16)"
